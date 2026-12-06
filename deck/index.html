@@ -441,6 +441,14 @@ pre.code .ln.hlstep.shown { background: rgba(217,83,30,.32); }
 .scr { display: flex; flex-direction: column; gap: 12px; margin-top: 22px; }
 .scr-cap { font: 700 26px var(--f-head); margin-top: 8px; }
 .scr-cap span { color: var(--blue); }
+.aif { display: grid; grid-template-columns: .8fr 1.6fr; gap: 14px; margin-top: 22px; }
+.aif > div { background: var(--card, #FFFDF8); border: 2px solid #E2DCCF; border-left: 6px solid var(--blue); border-radius: 12px; padding: 12px 16px; font-size: 19px; }
+.aif > div + div { border-left-color: var(--orange, #D9531E); }
+.aif b { display: block; font: 700 19px var(--f-head); margin-bottom: 4px; }
+.aif code { font: 600 18px var(--f-mono); color: #1A6B3A; background: #E6F2EA; padding: 2px 8px; border-radius: 6px; }
+.aif em { font-style: normal; font-weight: 700; }
+.aif small { display: block; margin-top: 4px; color: #4A5468; font-size: 15px; }
+
 .stbl { border: 2px solid #C9C2B3; border-radius: 12px; overflow: hidden; background: #fff; }
 .sr { display: grid; grid-template-columns: 340px 1fr 1fr; }
 .ar { display: grid; grid-template-columns: 150px 300px 130px 1fr 110px 110px; }
@@ -1395,16 +1403,17 @@ Recruiter</div>
       <div class="stbl a">
         <div class="ar hd"><div>Candidate</div><div>Masked Resume</div><div>P1 score</div><div>P1 why</div><div>P2</div><div>P3</div></div>
         <div class="ar"><div>Ria S.</div><div><span class="tok">[NAME]</span> Senior HRBP…</div>
-          <div class="fv" style="--d:.2s"><span class="fx">=AI(…)</span><span class="vv">8</span></div><div class="fv" style="--d:.3s"><span class="fx">=AI(…)</span><span class="vv">Partners with business heads</span></div><div class="fv" style="--d:.4s"><span class="fx">=AI(…)</span><span class="vv">7</span></div><div class="fv" style="--d:.5s"><span class="fx">=AI(…)</span><span class="vv">6</span></div></div>
+          <div class="fv" style="--d:.2s"><span class="fx">=GEMINI(…)</span><span class="vv">8</span></div><div class="fv" style="--d:.3s"><span class="fx">=GEMINI(…)</span><span class="vv">Partners with business heads</span></div><div class="fv" style="--d:.4s"><span class="fx">=GEMINI(…)</span><span class="vv">7</span></div><div class="fv" style="--d:.5s"><span class="fx">=GEMINI(…)</span><span class="vv">6</span></div></div>
         <div class="ar"><div>Arjun K.</div><div><span class="tok">[NAME]</span> HR Manager…</div>
-          <div class="fv" style="--d:.6s"><span class="fx">=AI(…)</span><span class="vv">6</span></div><div class="fv" style="--d:.7s"><span class="fx">=AI(…)</span><span class="vv">Some planning, little partnering</span></div><div class="fv" style="--d:.8s"><span class="fx">=AI(…)</span><span class="vv">7</span></div><div class="fv" style="--d:.9s"><span class="fx">=AI(…)</span><span class="vv">5</span></div></div>
+          <div class="fv" style="--d:.6s"><span class="fx">=GEMINI(…)</span><span class="vv">6</span></div><div class="fv" style="--d:.7s"><span class="fx">=GEMINI(…)</span><span class="vv">Some planning, little partnering</span></div><div class="fv" style="--d:.8s"><span class="fx">=GEMINI(…)</span><span class="vv">7</span></div><div class="fv" style="--d:.9s"><span class="fx">=GEMINI(…)</span><span class="vv">5</span></div></div>
       </div>
       <div class="gf">Generate and fill</div>
     </div>
+    <div class="aif"><div><b>Gemini allowance left?</b><code>=GEMINI("prompt")</code></div><div><b>Used it up?</b>Extensions › Add-ons › <em>GPT for Sheets</em>, then <code>=GPT("prompt")</code><small>In Config, add a row: AI formula | GPT</small></div></div>
   </div>
   <i class="step ghost" data-on="scene" data-sc=".sc1"></i>
   <i class="step ghost" data-on="scene" data-sc=".sc2"></i>
-  <aside class="notes">Click 1: “Generate scoring prompts” writes a score prompt and a summary prompt for every parameter into Config. This is where you review and edit. Click 2: “Run Gemini scoring” puts a Gemini prompt (=AI formula) in each cell, using the masked resume from column C. Select the cells, press Generate and fill, and the scores and reasons appear.</aside>
+  <aside class="notes">Click 1: “Generate scoring prompts” writes a score prompt and a summary prompt for every parameter into Config. This is where you review and edit. Click 2: “Run Gemini scoring” puts a =GEMINI("prompt") formula in each cell, using the masked resume from column C. Select the cells, press Generate and fill, and the scores and reasons appear. If someone has used up their monthly Gemini allowance: Extensions › Add-ons › Get add-ons › install “GPT for Sheets” (by Autosheet), then add a row to Config with “AI formula” in column A and GPT in column B. The script then writes =GPT("prompt") instead.</aside>
 </section>
 
 <!-- MENU BUTTON -->
@@ -1587,7 +1596,7 @@ Recruiter</div>
 <section class="slide" data-title="The whole flow">
   <p class="eyebrow">The whole flow · 18 seconds</p>
   <div class="vwrap step vstep" data-on="play"><video src="pipeline.mp4" poster="pipeline_still.png" muted playsinline preload="auto" aria-label="Animation of the four menu steps filling the ATS sheet"></video><span class="playhint">▶</span></div>
-  <aside class="notes">Click to play. 1: paste the Drive folder link in Config and import; every resume link lands in column B. 2: extract and mask; column C gets masked text, column D an audit note, one row flagged. 3: generate prompts; review and edit them in Config. 4: run Gemini scoring; each cell gets an AI formula; select them and press Generate and fill.</aside>
+  <aside class="notes">Click to play. 1: paste the Drive folder link in Config and import; every resume link lands in column B. 2: extract and mask; column C gets masked text, column D an audit note, one row flagged. 3: generate prompts; review and edit them in Config. 4: run Gemini scoring; each cell gets a =GEMINI() formula (or =GPT() with the GPT for Sheets add-on); select them and press Generate and fill.</aside>
 </section>
 
 <!-- 47 CLAUDE IN CHROME -->
