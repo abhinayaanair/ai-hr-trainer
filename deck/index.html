@@ -746,6 +746,16 @@ table.tools tr.step:not(.shown) { transform: none; }
 .pack h3 { color: var(--peach); font-size: 32px; }
 .pack ul { margin: 14px 0 0; padding-left: 22px; font-size: 20px; line-height: 1.55; color: var(--night-soft); }
 .pack a { display: inline-block; margin-top: 22px; background: var(--orange); color: #fff; text-decoration: none; font: 700 24px var(--f-head); padding: 14px 24px; border-radius: 12px; }
+/* links slide */
+.links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 48px; }
+.links a { display: flex; flex-direction: column; gap: 14px; background: #FFFDF8; border: 2px solid #E2DCCF; border-top: 10px solid var(--blue); border-radius: 18px; padding: 30px 30px 26px; text-decoration: none; color: var(--ink); min-height: 400px; transition: transform .2s, border-color .2s; }
+.links a:nth-child(2) { border-top-color: var(--orange, #D9531E); } .links a:nth-child(3) { border-top-color: #2E9E5B; }
+.links a:hover { transform: translateY(-4px); border-color: var(--blue); }
+.links .li-ic { font-size: 52px; line-height: 1; }
+.links b { font: 700 34px/1.12 var(--f-head); }
+.links p { margin: 0; font-size: 21px; color: #4A5468; flex: 1; }
+.links .li-tag { font: 600 16px var(--f-body); letter-spacing: 1px; text-transform: uppercase; color: var(--blue); }
+.links .li-go { align-self: flex-start; background: var(--orange, #D9531E); color: #fff; font: 700 20px var(--f-head); border-radius: 10px; padding: 10px 18px; }
 </style>
 
 <div id="bar"></div>
@@ -2139,6 +2149,18 @@ Format: headings and bullets, then a 5-question FAQ for employees.</pre>
     <div class="qrcard"><img src="linkedin-qr.svg" alt="QR code linking to Abhinaya Nair’s LinkedIn profile"><span>Scan to connect on LinkedIn</span></div>
   </div>
   <aside class="notes">Leave this up during Q&amp;A. Invite everyone to scan the code, connect on LinkedIn, and tag you with questions or with what they build after today: a skill, a NotebookLM course, their own masking script. The link also works if you click it.</aside>
+</section>
+
+<!-- LINKS -->
+<section class="slide" data-title="Links">
+  <p class="eyebrow">Resources</p>
+  <h2 style="font-size:64px">Links</h2>
+  <div class="links">
+    <a href="https://colab.research.google.com/drive/1sQV1MZaLuhTuoYz8avGOBVvQwysqWE5n" target="_blank" rel="noopener"><span class="li-ic">🛡️</span><span class="li-tag">Google Colab</span><b>Mask resumes in bulk</b><p>Run the notebook on a folder of resumes and remove personal data before any AI sees them.</p><span class="li-go">Open notebook ↗</span></a>
+    <a href="https://drive.google.com/drive/folders/1jUT5yatilM6i4AJBqWQFupu4OGZWkx9g" target="_blank" rel="noopener"><span class="li-ic">📄</span><span class="li-tag">Google Drive</span><b>Outdated policies</b><p>Sample policies to compare with the Labour Codes in NotebookLM and find what needs updating.</p><span class="li-go">Open folder ↗</span></a>
+    <a href="https://drive.google.com/drive/folders/1c0ylcMEcZm4QqJ4qvyJU7uSVXTbWhab0" target="_blank" rel="noopener"><span class="li-ic">📊</span><span class="li-tag">Google Drive</span><b>HR sample data for Excel</b><p>Dummy HR datasets to practise analysis, charts and reports with AI.</p><span class="li-go">Open folder ↗</span></a>
+  </div>
+  <aside class="notes">Leave this up at the end so people can grab the links. Each card opens in a new tab. Mask resumes in bulk: a Colab notebook that masks a whole folder of resumes at once. Outdated policies: sample policies to try the NotebookLM Labour Code gap check on. HR sample data: dummy datasets for practising Excel and AI analysis. Everything is also on the session website.</aside>
 </section>
 
 </div></div>
