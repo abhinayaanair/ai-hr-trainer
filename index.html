@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI for HR · Abhinaya Nair</title>
+<meta name="description" content="Slides, prompts, sample data and tools from the AI for HR session by Abhinaya Nair.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+  :root { --ink: #16213A; --paper: #F6F3EC; --card: #FFFDF8; --line: #E2DCCF; --soft: #4A5468; --blue: #2F5D9E; --blue-l: #DCE6F4; --orange: #D9531E; --peach: #F3B08F; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.55 Inter, "Helvetica Neue", Arial, sans-serif; }
+  .hero { background: var(--ink); color: var(--paper); }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+  .hero .wrap { padding-top: 64px; padding-bottom: 56px; }
+  .eyebrow { font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: #9DB8E3; font-size: 13px; }
+  h1 { font: 700 64px/1.02 "Space Grotesk", Arial, sans-serif; margin: 10px 0 14px; letter-spacing: -0.02em; }
+  .hero p { color: #B9C3D6; font-size: 20px; max-width: 640px; margin: 0; }
+  .cta { display: inline-flex; align-items: center; gap: 10px; margin-top: 28px; background: var(--orange); color: #fff; text-decoration: none; font: 700 20px "Space Grotesk", Arial, sans-serif; padding: 14px 26px; border-radius: 12px; }
+  .cta.ghost { background: transparent; border: 2px solid var(--peach); color: var(--peach); margin-left: 10px; }
+  h2 { font: 700 28px "Space Grotesk", Arial, sans-serif; margin: 48px 0 6px; }
+  .sub { color: var(--soft); margin: 0 0 18px; }
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  a.item { display: grid; grid-template-columns: 52px 1fr auto; gap: 16px; align-items: center; background: var(--card); border: 2px solid var(--line); border-radius: 14px; padding: 16px 18px; text-decoration: none; color: var(--ink); transition: border-color .2s, transform .2s; }
+  a.item:hover { border-color: var(--blue); transform: translateY(-2px); }
+  .ic { width: 52px; height: 52px; border-radius: 12px; background: var(--blue-l); display: flex; align-items: center; justify-content: center; font-size: 26px; }
+  .item b { display: block; font: 700 18px "Space Grotesk", Arial, sans-serif; }
+  .item span { color: var(--soft); font-size: 15px; }
+  .item em { font-style: normal; font: 600 13px Inter, Arial, sans-serif; color: var(--blue); background: var(--blue-l); border-radius: 999px; padding: 4px 10px; white-space: nowrap; }
+  .note { margin-top: 18px; background: #FBE3D6; border: 2px solid var(--orange); color: #8F2F0A; border-radius: 12px; padding: 12px 16px; font-size: 15px; }
+  footer { margin: 64px 0 40px; padding-top: 20px; border-top: 2px solid var(--line); color: var(--soft); font-size: 15px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  footer a { color: var(--blue); }
+  @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } h1 { font-size: 44px; } .cta.ghost { margin-left: 0; } }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">AI for HR · session resources</div>
+    <h1>AI for HR</h1>
+    <p>Slides, prompts, sample data and tools from the session. Everything here is free to download and use.</p>
+    <a class="cta" href="deck/">Open the slides →</a><a class="cta ghost" href="deck/prompt-library.html">Prompt library</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <h2>Prompts</h2>
+  <p class="sub">Every prompt from the session, ready to copy.</p>
+  <div class="grid">
+    <a class="item" href="deck/prompt-library.html"><span class="ic">📝</span><div><b>Prompt library</b><span>13 prompts, the five clues, the data traffic light</span></div><em>Web page</em></a>
+    <a class="item" href="deck/ai-recruiter-copilot.zip" download><span class="ic">🧩</span><div><b>AI Recruiter Copilot</b><span>A Claude skill: 10 recruiting agents. Upload in Claude › Settings › Skills</span></div><em>.zip</em></a>
+  </div>
+
+  <h2>Sample files for the demos</h2>
+  <p class="sub">All dummy data. No real people.</p>
+  <div class="grid">
+    <a class="item" href="deck/tna-appraisal-data.xlsx" download><span class="ic">📊</span><div><b>Appraisal data (TNA demo)</b><span>40 fictional employees, 8 competencies</span></div><em>.xlsx</em></a>
+    <a class="item" href="deck/technova-policy.pdf" download><span class="ic">📄</span><div><b>TechNova policy (Labour Code demo)</b><span>A sample policy to compare with the Labour Codes in NotebookLM</span></div><em>.pdf</em></a>
+  </div>
+
+  <h2>Build the AI ATS in Google Sheets</h2>
+  <p class="sub">Import resumes from Drive, mask personal data, then score with Gemini.</p>
+  <div class="grid">
+    <a class="item" href="ATS_Setup_Guide.pdf" download><span class="ic">📘</span><div><b>Setup guide</b><span>Step by step, from an empty Sheet</span></div><em>.pdf</em></a>
+    <a class="item" href="ResumeMasker.gs" download><span class="ic">🛡️</span><div><b>ResumeMasker.gs</b><span>Masks names, emails, phones, IDs; adds the menu</span></div><em>Apps Script</em></a>
+    <a class="item" href="ImportDriveLinks.gs" download><span class="ic">📂</span><div><b>ImportDriveLinks.gs</b><span>Lists every resume in your Drive folder</span></div><em>Apps Script</em></a>
+  </div>
+
+  <footer>
+    <span>© Abhinaya Nair · AI for HR</span>
+    <span>Questions? <a href="https://www.linkedin.com/in/abhinayanair/" target="_blank" rel="noopener">Connect on LinkedIn</a></span>
+  </footer>
+</main>
+</body>
+</html>

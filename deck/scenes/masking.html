@@ -1,0 +1,66 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><script src="lib.js"></script>
+<style>
+#title { left: 96px; top: 60px; }
+#title .h { font-size: 56px; margin-top: 8px; }
+#cv { left: 96px; top: 230px; width: 1010px; padding: 40px 48px; font-size: 30px; line-height: 1.75; }
+#cv .nm { font-family: 'Space Grotesk'; font-weight: 700; font-size: 46px; line-height: 1.3; }
+#cv .sec { margin-top: 14px; font-size: 22px; font-weight: 700; letter-spacing: 3px; color: var(--soft); }
+.pii.hot .raw { background: var(--orange-l); color: var(--orange-ink); box-shadow: 0 0 0 3px var(--orange); }
+.pii .tok { display: none; }
+.pii.done .raw { display: none; }
+.pii.done .tok { display: inline-block; }
+#scan { left: 96px; width: 1010px; height: 6px; background: var(--orange); border-radius: 3px; box-shadow: 0 0 24px rgba(217,83,30,.6); }
+#log { left: 1150px; top: 230px; width: 674px; }
+#log h3 { margin: 0 0 16px; font-size: 26px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--soft); }
+.ent { display: flex; gap: 16px; align-items: baseline; padding: 12px 0; border-top: 2px solid var(--line); font-size: 24px; }
+.ent .tok { font-size: 20px; flex: none; }
+.ent span:last-child { color: var(--soft); }
+#audit { left: 1150px; top: 900px; padding: 18px 28px; border-radius: 16px; background: var(--ink); color: var(--paper); font-size: 28px; font-weight: 600; }
+</style></head><body>
+<div id="title" class="abs"><div class="eyebrow">Extract + mask all rows</div><div class="h">Spot the pattern, swap in a label</div></div>
+<div id="cv" class="abs card">
+  <div class="nm"><span class="pii" data-l="NAME"><span class="raw">Ria Sharma</span><span class="tok">[NAME]</span></span></div>
+  <div>Senior HR Business Partner · Bengaluru</div>
+  <div><span class="pii" data-l="EMAIL"><span class="raw">ria.sharma92@gmail.com</span><span class="tok">[EMAIL]</span></span> | <span class="pii" data-l="PHONE"><span class="raw">+91 98765 43210</span><span class="tok">[PHONE]</span></span></div>
+  <div><span class="pii" data-l="URL"><span class="raw">linkedin.com/in/riasharma</span><span class="tok">[URL]</span></span></div>
+  <div>DOB: <span class="pii" data-l="DATE_OF_BIRTH"><span class="raw">14/03/1990</span><span class="tok">[DATE_OF_BIRTH]</span></span> · PAN: <span class="pii" data-l="GOV_ID"><span class="raw">ABCDE1234F</span><span class="tok">[GOV_ID]</span></span></div>
+  <div><span class="pii" data-l="ADDRESS"><span class="raw">12th Main, Indiranagar</span><span class="tok">[ADDRESS]</span></span>, Bengaluru <span class="pii" data-l="ZIP_CODE"><span class="raw">560038</span><span class="tok">[ZIP_CODE]</span></span></div>
+  <div class="sec">SUMMARY</div>
+  <div>HRBP with 8 years partnering business leaders on workforce planning, engagement and manager coaching.</div>
+  <div>References available from <span class="pii" data-l="NAME"><span class="raw">Ria Sharma</span><span class="tok">[NAME]</span></span>.</div>
+</div>
+<div id="scan" class="abs"></div>
+<div id="log" class="abs"><h3>Patterns found</h3></div>
+<div id="audit" class="abs">Audit Notes: OK · raw text never written to the sheet</div>
+<script>
+window.DURATION = 15;
+const hints = {
+  NAME: 'matches the Candidate Name column', EMAIL: 'text @ domain . tld',
+  PHONE: '+91, then 10 digits starting 6–9', URL: 'linkedin.com/in/…',
+  DATE_OF_BIRTH: '“DOB:” then dd/mm/yyyy', GOV_ID: 'PAN: 5 letters, 4 digits, 1 letter',
+  ADDRESS: 'street / locality line', ZIP_CODE: '6-digit PIN code'
+};
+const piis = $$('.pii'), log = $('#log');
+const S0 = 1.4, S1 = 10.4, cvTop = 230;
+const seen = new Set(), ents = [];
+piis.forEach(p => {
+  const l = p.dataset.l;
+  if (!seen.has(l)) { seen.add(l); const e = document.createElement('div'); e.className = 'ent'; e.innerHTML = `<span class="tok">[${l}]</span><span>${hints[l]}</span>`; log.appendChild(e); ents.push(e); e._l = l; }
+});
+let H = null;
+function render(t) {
+  if (H === null) { H = $('#cv').offsetHeight; piis.forEach(p => { const r = p.getBoundingClientRect(); p._t = S0 + ((r.top + r.height / 2 - cvTop - 30) / (H - 60)) * (S1 - S0); }); }
+  const y = cvTop + 30 + (H - 60) * clamp((t - S0) / (S1 - S0));
+  const sc = $('#scan'); sc.style.top = y + 'px'; sc.style.opacity = (t > S0 - .3 && t < S1 + .3) ? 1 : 0;
+  const firstHit = {};
+  piis.forEach(p => {
+    const tt = p._t;
+    p.className = 'pii' + (t >= tt + 0.7 ? ' done' : t >= tt ? ' hot' : '');
+    if (!(p.dataset.l in firstHit) || tt < firstHit[p.dataset.l]) firstHit[p.dataset.l] = tt;
+  });
+  ents.forEach(e => show(e, t, firstHit[e._l] + 0.7, 0.4, 14));
+  show($('#title'), t, 0.2, 0.5);
+  show($('#audit'), t, 11.6, 0.5, 20);
+}
+render(0);
+</script></body></html>

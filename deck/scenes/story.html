@@ -1,0 +1,130 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><script src="lib.js"></script>
+<style>
+.grp { position: absolute; inset: 0; }
+.mini { position: absolute; width: 230px; height: 300px; background: #fff; border: 2px solid #D6D0C4; border-radius: 10px; padding: 22px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 6px 20px rgba(22,33,58,.08); }
+.mini i { display: block; height: 10px; border-radius: 4px; background: #D6D0C4; }
+.mini i.n { height: 16px; width: 70%; background: #16213A; }
+#clock { left: 96px; top: 70px; font: 600 34px 'JetBrains Mono', monospace; color: var(--soft); }
+#cnt { left: 1080px; top: 330px; }
+#cnt .big { font: 700 220px/1 'Space Grotesk'; letter-spacing: -0.04em; }
+#cnt .sub { font: 600 64px 'Space Grotesk'; margin-top: 4px; }
+#cnt .s2 { font-size: 40px; color: var(--soft); margin-top: 18px; }
+#chat { left: 300px; top: 110px; width: 900px; height: 860px; background: var(--card); border: 3px solid var(--ink); border-radius: 26px; overflow: hidden; }
+#chat .bar { height: 76px; background: var(--ink); color: var(--paper); display: flex; align-items: center; gap: 14px; padding: 0 28px; font: 600 30px Inter; }
+#chat .bar b { width: 16px; height: 16px; border-radius: 50%; background: #F3B08F; }
+#att { left: 360px; top: 220px; width: 600px; padding: 30px 34px; background: #fff; border: 2px solid #D6D0C4; border-radius: 18px; font-size: 32px; line-height: 1.6; }
+#att .nm { font: 700 42px 'Space Grotesk'; }
+.pii { border-radius: 6px; padding: 0 4px; transition: none; }
+.pii.hot { background: var(--orange-l); color: var(--orange-ink); box-shadow: 0 0 0 3px var(--orange); }
+#input { left: 340px; top: 870px; width: 820px; height: 72px; border: 2px solid #D6D0C4; border-radius: 999px; background: #fff; font-size: 30px; display: flex; align-items: center; padding: 0 30px; color: var(--ink); }
+#input .ph { color: #9AA3B5; }
+#bubble { left: 560px; top: 700px; max-width: 600px; padding: 20px 28px; background: var(--blue); color: #fff; border-radius: 26px 26px 6px 26px; font-size: 30px; }
+#server { left: 1420px; top: 150px; width: 330px; }
+.rack { height: 96px; background: var(--ink); border-radius: 14px; margin-bottom: 14px; display: flex; align-items: center; gap: 14px; padding: 0 26px; }
+.rack i { width: 18px; height: 18px; border-radius: 50%; background: #3A4C74; }
+.rack span { flex: 1; height: 10px; border-radius: 5px; background: #2D3D60; }
+#srvlbl { left: 1380px; top: 500px; width: 410px; text-align: center; font: 600 32px Inter; color: var(--soft); }
+.fly { position: absolute; padding: 4px 12px; border-radius: 8px; background: var(--orange-l); color: var(--orange-ink); box-shadow: 0 0 0 3px var(--orange); font-size: 30px; white-space: nowrap; }
+#cap { left: 0; width: 1920px; top: 980px; text-align: center; font: 700 56px 'Space Grotesk'; color: var(--ink); }
+#cap2 { left: 0; width: 1920px; top: 960px; text-align: center; font: 700 56px 'Space Grotesk'; }
+#t4 { left: 0; width: 1920px; top: 90px; text-align: center; font: 700 64px 'Space Grotesk'; }
+#card2 { left: 0; top: 300px; width: 600px; padding: 30px 34px; background: #fff; border: 2px solid #D6D0C4; border-radius: 18px; font-size: 32px; line-height: 1.7; }
+#card2 .nm { font: 700 42px 'Space Grotesk'; }
+#card2 .tok { display: none; font-size: 26px; }
+#card2 .sw.on .raw { display: none; } #card2 .sw.on .tok { display: inline-block; }
+#card2 .raw { background: var(--orange-l); color: var(--orange-ink); padding: 0 4px; border-radius: 6px; }
+#gate { left: 880px; top: 240px; width: 22px; height: 640px; border-radius: 11px; background: var(--blue); box-shadow: 0 0 40px rgba(47,93,158,.7); }
+#gatelbl { left: 820px; top: 180px; width: 142px; text-align: center; font: 700 34px 'Space Grotesk'; color: var(--blue); letter-spacing: 4px; }
+#ok { left: 1000px; top: 680px; width: 600px; display: flex; align-items: center; justify-content: center; gap: 18px; }
+#ok .ring { width: 76px; height: 76px; border-radius: 50%; border: 6px solid var(--blue); display: flex; align-items: center; justify-content: center; font: 700 44px 'Space Grotesk'; color: var(--blue); }
+#ok p { margin: 0; font: 700 36px 'Space Grotesk'; color: var(--blue-ink); }
+</style></head><body>
+<div class="grp" id="g1">
+  <div id="clock" class="abs">Monday · 9:04 AM</div>
+  <div id="pile"></div>
+  <div id="cnt" class="abs"><div class="big">300</div><div class="sub">resumes</div><div class="s2">1 recruiter · 1 deadline</div></div>
+</div>
+<div class="grp" id="g2">
+  <div id="chat" class="abs"><div class="bar"><b></b>AI chat</div></div>
+  <div id="att" class="abs">
+    <div class="nm"><span class="pii">Ria Sharma</span></div>
+    <div><span class="pii">ria.sharma92@gmail.com</span></div>
+    <div><span class="pii">+91 98765 43210</span></div>
+    <div><span class="pii">linkedin.com/in/riasharma</span></div>
+    <div>Senior HRBP · 8 years</div>
+  </div>
+  <div id="bubble" class="abs">Is she a good fit for Senior HRBP?</div>
+  <div id="input" class="abs"><span id="typed"></span><span class="ph" id="ph">Ask anything…</span></div>
+  <div id="server" class="abs"><div class="rack"><i></i><i></i><span></span></div><div class="rack"><i></i><i></i><span></span></div><div class="rack"><i></i><i></i><span></span></div></div>
+  <div id="srvlbl" class="abs">someone else’s server</div>
+  <div id="flies"></div>
+  <div id="cap" class="abs">Sent. No way to unsend.</div>
+</div>
+<div class="grp" id="g3">
+  <div id="t4" class="abs">Same resume. One extra step.</div>
+  <div id="gatelbl" class="abs">MASK</div>
+  <div id="card2" class="abs">
+    <div class="nm sw"><span class="raw">Ria Sharma</span><span class="tok">[NAME]</span></div>
+    <div class="sw"><span class="raw">ria.sharma92@gmail.com</span><span class="tok">[EMAIL]</span></div>
+    <div class="sw"><span class="raw">+91 98765 43210</span><span class="tok">[PHONE]</span></div>
+    <div class="sw"><span class="raw">linkedin.com/in/riasharma</span><span class="tok">[URL]</span></div>
+    <div>Senior HRBP · 8 years</div>
+  </div>
+  <div id="gate" class="abs"></div>
+  <div id="ok" class="abs"><div class="ring">✓</div><p>Nothing personal sent</p></div>
+  <div id="cap2" class="abs">Mask first. Same insight.</div>
+</div>
+<script>
+window.DURATION = 23;
+const pile = $('#pile'), rnd = seeded(7), minis = [];
+for (let i = 0; i < 14; i++) {
+  const m = document.createElement('div'); m.className = 'mini';
+  m.innerHTML = '<i class="n"></i><i></i><i style="width:80%"></i><i></i><i style="width:60%"></i><i></i><i style="width:75%"></i>';
+  m._x = 330 + (rnd() - .5) * 260; m._y = 380 + (rnd() - .5) * 120; m._r = (rnd() - .5) * 24;
+  m.style.left = m._x + 'px'; m.style.top = m._y + 'px'; pile.appendChild(m); minis.push(m);
+}
+const piis = $$('#att .pii');
+const flies = piis.map(p => { const f = document.createElement('div'); f.className = 'fly'; f.textContent = p.textContent; $('#flies').appendChild(f); return f; });
+let origins = null;
+function render(t) {
+  // scene 1
+  const g1 = 1 - prog(t, 4.2, 0.5); $('#g1').style.opacity = g1;
+  show($('#clock'), t, 0.2, 0.5);
+  minis.forEach((m, i) => { const p = prog(t, 0.5 + i * 0.13, 0.45); m.style.opacity = p; m.style.transform = `translateY(${(1 - p) * -260}px) rotate(${m._r}deg)`; });
+  show($('#cnt'), t, 2.0, 0.6, 30);
+  $('#cnt .big').textContent = Math.round(300 * prog(t, 2.0, 1.4));
+  // scene 2
+  const g2 = prog(t, 4.6, 0.5) * (1 - prog(t, 15.0, 0.5)); $('#g2').style.opacity = g2;
+  $('#g2').style.display = t > 4.5 && t < 15.6 ? '' : 'none';
+  const ap = prog(t, 5.0, 0.7); $('#att').style.transform = `translateX(${(1 - ap) * -700}px)`; $('#att').style.opacity = ap;
+  const q = 'Is she a good fit for Senior HRBP?';
+  const sent = t >= 8.0;
+  typeText($('#typed'), sent ? '' : q, t, 6.0, 18);
+  $('#ph').style.display = (t < 6.0 || sent) ? '' : 'none';
+  show($('#bubble'), t, 8.0, 0.4, 20);
+  piis.forEach((p, i) => p.classList.toggle('hot', t >= 8.7 + i * 0.25));
+  show($('#server'), t, 9.6, 0.5, -20); show($('#srvlbl'), t, 9.8, 0.5, 10);
+  if (!origins && t > 4.6) origins = piis.map(p => { const r = p.getBoundingClientRect(); return [r.left, r.top]; });
+  flies.forEach((f, i) => {
+    const t0 = 10.4 + i * 0.3, p = clamp((t - t0) / 1.2), e = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+    if (!origins || t < t0) { f.style.opacity = 0; return; }
+    const [x0, y0] = origins[i], x1 = 1500 + (i % 2) * 60, y1 = 190 + i * 70;
+    f.style.opacity = p < 1 ? 1 : 0.0;
+    f.style.left = (x0 + (x1 - x0) * e) + 'px'; f.style.top = (y0 + (y1 - y0) * e - Math.sin(e * Math.PI) * 120) + 'px';
+    f.style.transform = `scale(${1 - 0.5 * e})`;
+  });
+  $$('.rack i').forEach((d, i) => { d.style.background = t > 11.2 + (i % 3) * 0.3 ? '#D9531E' : '#3A4C74'; });
+  show($('#cap'), t, 12.4, 0.5, 20);
+  // scene 3
+  const g3 = prog(t, 15.4, 0.5); $('#g3').style.opacity = g3; $('#g3').style.display = t > 15.2 ? '' : 'none';
+  show($('#t4'), t, 15.6, 0.5);
+  $('#gate').style.opacity = $('#gatelbl').style.opacity = prog(t, 15.9, 0.4);
+  const cx = 140 + 860 * easeIO(clamp((t - 16.4) / 3.0));
+  $('#card2').style.left = cx + 'px'; $('#card2').style.opacity = prog(t, 15.8, 0.4);
+  $$('#card2 .sw').forEach((s, i) => { const r = s.querySelector('.raw'); s.classList.toggle('on', cx + 34 > 900); });
+  // ok overlay shows after card passes; card sits behind it so fade card a bit
+  const okp = prog(t, 19.6, 0.5); $('#ok').style.opacity = okp; $('#ok').style.transform = `scale(${0.8 + 0.2 * okp})`;
+    show($('#cap2'), t, 20.4, 0.5, 20);
+}
+render(0);
+</script></body></html>

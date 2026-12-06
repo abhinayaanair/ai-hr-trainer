@@ -1,0 +1,64 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><script src="lib.js"></script>
+<style>
+#title { left: 96px; top: 60px; }
+#title .h { font-size: 56px; margin-top: 8px; }
+#cv { left: 96px; top: 240px; width: 420px; padding: 28px; font-size: 22px; line-height: 1.6; }
+#cv .k { font-size: 20px; font-weight: 700; letter-spacing: 2px; color: var(--soft); margin-bottom: 8px; }
+#cv .tok { font-size: 17px; }
+.bar0 { height: 12px; border-radius: 6px; background: var(--line); margin: 10px 0; }
+#params { left: 556px; top: 240px; width: 640px; display: flex; flex-direction: column; gap: 18px; }
+.pc { padding: 20px 24px; }
+.pc .t { font-family: 'Space Grotesk'; font-weight: 700; font-size: 27px; margin-bottom: 8px; }
+.pc .p { font-size: 20px; line-height: 1.45; color: var(--soft); }
+.pc .p b { color: var(--ink); }
+.edit { background: var(--orange-l); color: var(--orange-ink); font-weight: 600; padding: 0 4px; border-radius: 4px; }
+#engine { left: 1236px; top: 470px; width: 120px; height: 120px; border-radius: 50%; background: var(--ink); color: var(--paper); display: flex; align-items: center; justify-content: center; text-align: center; font-weight: 700; font-size: 22px; line-height: 1.2; }
+#res { left: 1396px; top: 240px; width: 428px; display: flex; flex-direction: column; gap: 18px; }
+.rc { padding: 20px 24px; }
+.rc .top { display: flex; justify-content: space-between; align-items: baseline; font-size: 22px; font-weight: 600; }
+.rc .num { font-family: 'Space Grotesk'; font-size: 44px; font-weight: 700; color: var(--blue-ink); }
+.rc .track { height: 14px; border-radius: 7px; background: var(--line); margin: 8px 0 12px; overflow: hidden; }
+.rc .fill { height: 100%; background: var(--blue); border-radius: 7px; width: 0; }
+.rc .why { font-size: 19px; line-height: 1.45; color: var(--soft); }
+#edge { left: 556px; top: 940px; padding: 16px 28px; border-radius: 999px; background: var(--orange); color: #fff; font-size: 28px; font-weight: 700; }
+</style></head><body>
+<div id="title" class="abs"><div class="eyebrow">Generate prompts → Run Gemini scoring</div><div class="h">Every parameter gets a score and a reason</div></div>
+<div id="cv" class="abs card">
+  <div class="k">MASKED RESUME</div>
+  <span class="tok">[NAME]</span> <span class="tok">[EMAIL]</span><br>Senior HRBP · 8 yrs<div class="bar0"></div><div class="bar0" style="width:80%"></div><div class="bar0" style="width:90%"></div><div class="bar0" style="width:60%"></div>Workforce planning, engagement, manager coaching…
+</div>
+<div id="params" class="abs">
+  <div class="pc card"><div class="t">Strategic Business Partnering</div><div class="p"><b>Score:</b> Rate 0–10 how strongly the resume shows this for a Senior HRBP.<br><b>Summary:</b> In two lines, explain the score with evidence.</div></div>
+  <div class="pc card"><div class="t">Workforce Planning &amp; Talent</div><div class="p"><b>Score:</b> Rate 0–10 …<br><b>Summary:</b> Explain the score …</div></div>
+  <div class="pc card"><div class="t">Performance Mgmt &amp; Coaching</div><div class="p"><b>Score:</b> Rate 0–10 … <span class="edit" id="ed"></span><br><b>Summary:</b> Explain the score …</div></div>
+</div>
+<div id="engine" class="abs">Gemini<br>in Sheets</div>
+<div id="res" class="abs">
+  <div class="rc card"><div class="top"><span>P1</span><span class="num">0</span></div><div class="track"><div class="fill"></div></div><div class="why">Why: partners with business heads on org design; links hiring to business goals.</div></div>
+  <div class="rc card"><div class="top"><span>P2</span><span class="num">0</span></div><div class="track"><div class="fill"></div></div><div class="why">Why: owns annual workforce plan; less detail on succession.</div></div>
+  <div class="rc card"><div class="top"><span>P3</span><span class="num">0</span></div><div class="track"><div class="fill"></div></div><div class="why">Why: coaching mentioned, few examples with outcomes.</div></div>
+</div>
+<div id="edge" class="abs">Your edit to the prompt = your edge over “just AI”</div>
+<script>
+window.DURATION = 15.5;
+const target = [8, 7, 5];
+const editTxt = 'Give extra weight to coaching first-time managers.';
+function render(t) {
+  show($('#title'), t, 0.2, 0.5);
+  show($('#cv'), t, 0.6, 0.5);
+  $$('.pc').forEach((e, i) => show(e, t, 1.6 + i * 0.6, 0.5));
+  const eg = $('#engine'); eg.style.opacity = prog(t, 3.8, 0.5);
+  const pulse = clamp((t - 4.3) / 1.6); eg.style.boxShadow = pulse > 0 && pulse < 1 ? `0 0 0 ${pulse * 36}px rgba(47,93,158,${0.35 * (1 - pulse)})` : 'none';
+  $$('.rc').forEach((e, i) => {
+    const t0 = 5.4 + i * 0.9; show(e, t, t0, 0.4, 16);
+    const p = prog(t, t0 + 0.2, 1.0);
+    e.querySelector('.fill').style.width = (p * target[i] * 10) + '%';
+    e.querySelector('.num').textContent = Math.round(p * target[i]) + '/10';
+    e.querySelector('.why').style.opacity = prog(t, t0 + 1.0, 0.4);
+  });
+  typeText($('#ed'), editTxt, t, 10.2, 22);
+  $('#ed').style.display = t >= 10.2 ? 'inline' : 'none';
+  show($('#edge'), t, 12.6, 0.5, 20);
+}
+render(0);
+</script></body></html>

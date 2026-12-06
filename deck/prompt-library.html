@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI for HR: prompt library</title>
+<style>
+  :root { --ink: #16213A; --paper: #F6F3EC; --card: #FFFDF8; --line: #E2DCCF; --soft: #4A5468; --blue: #2F5D9E; --orange: #D9531E; --peach: #F3B08F; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.55 Inter, "Helvetica Neue", Arial, sans-serif; }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 48px 24px 80px; }
+  header .eyebrow { font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--blue); font-size: 13px; }
+  h1 { font-size: 44px; line-height: 1.1; margin: 8px 0 6px; }
+  header p { color: var(--soft); margin: 0; }
+  h2 { font-size: 22px; margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 3px solid var(--blue); }
+  .p { background: var(--card); border: 2px solid var(--line); border-radius: 14px; padding: 18px 20px; margin-bottom: 14px; break-inside: avoid; }
+  .ph { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  h3 { margin: 0; font-size: 18px; }
+  .hint { margin: 4px 0 10px; color: var(--soft); font-size: 14px; }
+  pre { margin: 0; white-space: pre-wrap; font: 14px/1.55 "JetBrains Mono", Menlo, Consolas, monospace; background: var(--ink); color: #E9EDF5; border-radius: 10px; padding: 14px 16px; }
+  button { font: 700 14px Inter, Arial, sans-serif; background: var(--orange); color: #fff; border: 0; border-radius: 8px; padding: 7px 14px; cursor: pointer; flex: none; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 8px; }
+  .tl { border-radius: 12px; padding: 14px 16px; border: 2px solid var(--line); background: var(--card); border-top-width: 8px; }
+  .tl b { display: block; margin-bottom: 4px; } .tl ul { margin: 0; padding-left: 18px; font-size: 14px; }
+  .g { border-top-color: #2E9E5B; } .a { border-top-color: #E0A21B; } .r { border-top-color: #D33A2C; }
+  table { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 12px; overflow: hidden; }
+  td { padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; } td:first-child { font-weight: 700; color: var(--blue); width: 28%; }
+  footer { margin-top: 48px; color: var(--soft); font-size: 14px; }
+  @media print { button { display: none; } body { background: #fff; } pre { background: #f3f3f3; color: #000; } }
+  @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } h1 { font-size: 34px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">AI for HR · take-home</div>
+    <h1>Prompt library</h1>
+    <p>Every prompt from the session, ready to copy. Replace anything in [BRACKETS]. Print this page to save it as a PDF.</p>
+  </header>
+
+  <h2>The five clues every good prompt carries</h2>
+  <table>
+    <tr><td>Role</td><td>Who should the AI be? <em>e.g. an HR business partner</em></td></tr>
+    <tr><td>Context</td><td>What’s going on, and for whom? <em>e.g. two finalists for one Team Lead role</em></td></tr>
+    <tr><td>Task</td><td>What do you need? <em>e.g. a comparison note</em></td></tr>
+    <tr><td>Constraints</td><td>Tone, length, audience, what to avoid. <em>e.g. neutral tone, 120 words</em></td></tr>
+    <tr><td>Format</td><td>How should it look? <em>e.g. a table and a one-line recommendation</em></td></tr>
+  </table>
+
+  <h2>What can I paste into AI?</h2>
+  <div class="grid">
+    <div class="tl g"><b>🟢 Go</b><ul><li>Job descriptions</li><li>Policies and handbooks</li><li>Templates with no names</li><li>Public information</li></ul></div>
+    <div class="tl a"><b>🟡 Mask first</b><ul><li>Resumes</li><li>Appraisal data</li><li>Survey comments</li><li>Interview notes</li></ul></div>
+    <div class="tl r"><b>🔴 Never</b><ul><li>Health and medical details</li><li>POSH and disciplinary cases</li><li>Salaries with names</li><li>Aadhaar, PAN, bank details</li></ul></div>
+  </div>
+  <p class="hint" style="margin-top:10px">Use the tools your company has approved. Work and enterprise accounts often handle data differently from free personal ones.</p>
+
+  <h2>Prompting</h2>
+  <section class="p"><div class="ph"><h3>1. Five clues template</h3><button type="button" data-i="1">Copy</button></div><p class="hint">Use for any task.</p><pre id="p1">ROLE: You are a [WHO THE AI SHOULD BE].
+CONTEXT: [WHAT IS GOING ON, WHO IT IS FOR, WHAT YOU ALREADY KNOW].
+TASK: [WHAT YOU NEED].
+CONSTRAINTS: [TONE, LENGTH, AUDIENCE, WHAT TO AVOID].
+FORMAT: [TABLE / BULLETS / EMAIL / SLIDES, AND HOW LONG].</pre></section>
+  <h2>Claude in Chrome</h2>
+  <section class="p"><div class="ph"><h3>2. Who else is hiring?</h3><button type="button" data-i="2">Copy</button></div><p class="hint">Competitor scan and a sourcing string. Log in to LinkedIn first.</p><pre id="p2">You are a talent sourcing specialist. I’m hiring a Senior HR Business Partner in Bengaluru.
+
+Search LinkedIn Jobs for 4 similar roles at other companies, posted in the last 2 weeks.
+
+Give me a table: company, job title, years of experience asked, top 3 skills, salary (if listed), link.
+
+Then list the 3 skills that come up most, and write one LinkedIn Boolean search string to find candidates with them.
+
+Only read and search. Don’t apply, message or save anything.</pre></section>
+  <h2>NotebookLM</h2>
+  <section class="p"><div class="ph"><h3>3. Policy vs the Labour Codes</h3><button type="button" data-i="3">Copy</button></div><p class="hint">Add the four Labour Codes and your policy as sources first.</p><pre id="p3">You are an HR compliance advisor in India. Compare the TechNova “Performance &amp; Grievance Redressal (2020)” policy with India’s four Labour Codes in my sources.
+
+For each part of the policy (bell curve and PIP, separation, misconduct and moonlighting, salary confidentiality, grievance redressal, after-hours work), give me a table:
+policy says | what the Labour Codes say (with citation) | risk: high, medium or low | change to make.
+
+Then list:
+1. The top 3 changes to make first
+2. Anything the Codes require that the policy doesn’t cover at all
+
+Use only my sources. If the Codes are silent on something, say so.</pre></section>
+  <section class="p"><div class="ph"><h3>4. Labour Code course for a new HR intern</h3><button type="button" data-i="4">Copy</button></div><p class="hint">Same notebook. Then try Studio: Audio Overview, Mind map, Quiz.</p><pre id="p4">You are an L&amp;D designer. Using only my sources, create a beginner course on India’s four Labour Codes for a new HR intern with no legal background.
+
+Make 5 modules. For each one: a title, 3 learning goals, a plain-English explanation under 200 words, one example from an Indian workplace, and 3 quiz questions with answers.
+
+End with:
+1. A one-page cheat sheet of key numbers and thresholds
+2. A case study: give the intern the TechNova policy and ask them to find 3 things that need fixing, with a model answer
+
+Simple English. Cite the Code for every rule.</pre></section>
+  <h2>Presentations</h2>
+  <section class="p"><div class="ph"><h3>5. POSH deck in Prezi AI</h3><button type="button" data-i="5">Copy</button></div><p class="hint">Prezi › Create › Create with AI.</p><pre id="p5">You are an HR trainer. Create a 10-slide POSH awareness presentation for all employees of an Indian IT company. Most are first-time learners.
+
+Cover:
+• What counts as sexual harassment under the POSH Act, 2013, including online and WhatsApp behaviour
+• The Internal Committee: required at workplaces with 10 or more employees, and who sits on it
+• How to complain: in writing, within 3 months of the incident
+• What happens next: inquiry within 90 days, confidentiality, no retaliation
+• What bystanders and managers should do
+
+Tone: respectful and clear, not legal. Short headlines, max 3 bullets per slide. Add one workplace scenario with a “What would you do?” question, and end with a 3-question quiz and a contacts slide.</pre></section>
+  <section class="p"><div class="ph"><h3>6. Deck content, ready to paste</h3><button type="button" data-i="6">Copy</button></div><p class="hint">Step 1: get the words right first.</p><pre id="p6">You are a senior HR trainer who builds clear, engaging training decks.
+
+Context: I’m presenting to 40 new people managers at an Indian IT company for 30 minutes. After the session they should be able to recognise sexual harassment, respond well when someone complains to them, and explain the Internal Committee process. Source: the POSH Act, 2013. Key facts to use: an Internal Committee is required at workplaces with 10 or more employees; complaints are made in writing within 3 months of the incident; the inquiry is completed within 90 days; complaints are confidential and retaliation is not allowed.
+
+Task: Write the content for an 8-slide presentation on POSH for managers. Text only, no design.
+
+Constraints: Warm and practical. Max 3 bullets per slide, max 12 words per bullet. Simple English. Use only the facts above; mark anything unsure with [CHECK].
+
+Format, for every slide:
+Slide N: a headline that makes a point
+• bullets
+Visual idea: one line (image, chart, icon or diagram)
+Speaker notes: 2–3 sentences
+
+Start with a title slide and agenda; end with a summary and Q&amp;A. Then ask me 3 questions that would make the deck better.</pre></section>
+  <section class="p"><div class="ph"><h3>7. Deck content, template</h3><button type="button" data-i="7">Copy</button></div><p class="hint">Fill every [BRACKET].</p><pre id="p7">You are a [ROLE, e.g. senior HR trainer] who builds clear, engaging training decks.
+
+Context: I’m presenting to [AUDIENCE, e.g. 40 new managers at an Indian IT company] for [DURATION, e.g. 30 minutes]. After the session they should be able to [OUTCOME, e.g. spot and report harassment]. Source: [PASTE POLICY OR NOTES, or “the attached file”].
+
+Task: Write the content for a [NUMBER]-slide presentation on [TOPIC]. Text only, no design.
+
+Constraints: [TONE, e.g. warm and practical]. Max 3 bullets per slide, max 12 words per bullet. Simple English. Use only facts from my source; mark anything unsure with [CHECK].
+
+Format, for every slide:
+Slide N: a headline that makes a point
+• bullets
+Visual idea: one line (image, chart, icon or diagram)
+Speaker notes: 2–3 sentences
+
+Start with a title slide and agenda; end with a summary and Q&amp;A. Then ask me 3 questions that would make the deck better.</pre></section>
+  <section class="p"><div class="ph"><h3>8. Deck design, ready to paste</h3><button type="button" data-i="8">Copy</button></div><p class="hint">Step 3, in the same chat after you edit the content.</p><pre id="p8">You are a presentation designer. Turn the final, edited slide content from earlier in this chat into a finished, great-looking deck. Keep my words exactly as written. Don’t add, remove or reorder slides.
+
+Design brief:
+• Brand: main colour #2F5D9E (blue), accent #D9531E (orange), font Poppins, no logo
+• Style: clean and modern, 16:9
+• One idea per slide, lots of white space, big headline
+• Vary the layouts: title, big number, two columns, icons, timeline, quote. No two slides in a row look the same
+• Turn lists into icons or diagrams, and numbers into charts
+• Speaker notes go in the notes, not on the slide
+• Readable from the back of the room: body text 20 pt or bigger
+
+Output: a .pptx file I can download.</pre></section>
+  <section class="p"><div class="ph"><h3>9. Deck design, template</h3><button type="button" data-i="9">Copy</button></div><p class="hint">Paste your edited content at the end.</p><pre id="p9">You are a presentation designer. Turn the content below into a finished, great-looking deck. Keep my words exactly as written. Don’t add, remove or reorder slides.
+
+Design brief:
+• Brand: main colour [#HEX], accent [#HEX], font [FONT], logo [attached / none]
+• Style: [clean and modern / bold / corporate], 16:9
+• One idea per slide, lots of white space, big headline
+• Vary the layouts: title, big number, two columns, icons, timeline, quote. No two slides in a row look the same
+• Turn lists into icons or diagrams, and numbers into charts
+• Speaker notes go in the notes, not on the slide
+• Readable from the back of the room: body text 20 pt or bigger
+
+Output: [a .pptx file / Prezi / Gamma / Canva]
+
+CONTENT:
+[PASTE THE EDITED CONTENT]</pre></section>
+  <h2>Analytics and sourcing</h2>
+  <section class="p"><div class="ph"><h3>10. TNA report from appraisal data</h3><button type="button" data-i="10">Copy</button></div><p class="hint">Upload the .xlsx to Claude with file creation on. Mask names first.</p><pre id="p10">ROLE
+You are a senior L&amp;D analyst and Excel report designer. You build Training Need Analysis (TNA) reports that a CHRO can read in 2 minutes.
+
+CONTEXT
+The attached workbook has a sheet &quot;Appraisal Data FY25-26&quot;: 40 employees across 8 departments. Columns: Employee ID, Employee Name, Department, Designation, Manager Name, Years of Experience, 8 competency scores (1–5): Communication Skills, Technical/Functional Skills, Leadership, Problem Solving, Time Management, Teamwork &amp; Collaboration, Customer Orientation, Adaptability to Change; Overall Rating (1–5); Manager&#x27;s Development Comments; Trainings Completed (Last 12 Months); Career Aspiration / Next Role.
+
+DEFINITIONS (use exactly these)
+- Skill gap = a competency score of 2 or below.
+- Business-critical weight (1–3): Leadership 3, Communication 3, Customer Orientation 3, Technical/Functional 2, Problem Solving 2, Time Management 2, Adaptability 2, Teamwork 1 (edit to match your priorities)
+- Priority score = (number of employees with a gap) × weight.
+- High performer = top 25% by Overall Rating. State the cut-off you used.
+
+TASKS
+1. Top 5 skill gaps company-wide: rank by priority score. Show gap count, % of employees, average score, weight, priority score.
+2. Department view: for each of the 8 departments, the average score on every competency, and its weakest 1–2 competencies.
+3. Quick-win coaching: high performers with exactly ONE competency at 2 or below. Show Employee ID, department, the weak competency, and what their manager&#x27;s comment says. If there are none, say so; don&#x27;t invent any.
+4. Training already done: for each top-5 gap, how many employees with that gap already completed a related training (from &quot;Trainings Completed&quot;). Flag trainings that didn&#x27;t seem to work.
+5. 90-day training calendar (13 weeks): for each week, the competency, format (workshop / e-learning / on-the-job / coaching), target group (department or level), number of people, and why it&#x27;s in that order.
+6. Theme the manager comments: group them into 4–6 themes with a count each.
+
+OUTPUT: return the same workbook with these NEW sheets (don&#x27;t change the original sheet)
+- &quot;Analysis&quot;: every table above, with Excel formulas that link to the data sheet (COUNTIFS, AVERAGEIFS), so every number can be checked.
+- &quot;Report&quot;: a one-page dashboard, 16:9, readable at 100% zoom:
+  • Top: 4 KPI tiles: employees analysed, % with at least one gap, the #1 skill gap, number of quick-win cases
+  • Chart 1: horizontal bar, gap count per competency, sorted high to low, top 5 highlighted
+  • Chart 2: heatmap table, departments × competencies, average score with colour scale (red = low, green = high)
+  • Chart 3: stacked bar, score distribution (1 to 5) per competency
+  • Chart 4: column chart, average Overall Rating by department
+  • Chart 5: 13-week calendar as a Gantt-style table, colour-coded by format
+  • Each chart has a title that states the finding (e.g. &quot;Leadership is the biggest gap: 27 of 40 employees&quot;), labelled axes, and data labels
+  • Bottom: 3 key insights and 3 recommended actions, each citing a number
+- &quot;Slide Table&quot;: one clean table (Competency | Employees with gap | % | Priority | Weakest departments | Training format | Weeks) that I can paste into a deck.
+
+RULES
+- Use native Excel charts, not images, so I can edit them.
+- Use Employee IDs only in the report. No employee or manager names.
+- Cite real counts. Don&#x27;t generalise or estimate.
+- Before you finish, double-check the top-5 gap counts against the raw data and list the checks you ran.
+- Start with a 5-line summary of what you found, then the file.</pre></section>
+  <section class="p"><div class="ph"><h3>11. Clay AI column: candidate fit and outreach</h3><button type="button" data-i="11">Copy</button></div><p class="hint">Insert the LinkedIn URL column where the bracket is.</p><pre id="p11">You are a recruiter for an Indian IT company. Read this person’s LinkedIn profile: [insert the LinkedIn URL column]
+
+The role: Senior HR Business Partner, Bengaluru. Must-haves: 8+ years in HR, partnering senior business leaders, workforce planning. Nice to have: experience in a tech company.
+
+Return exactly:
+1. Fit score from 1 to 10
+2. Two reasons from their profile
+3. One gap, or a question to ask them
+4. A friendly 3-line outreach message that mentions one specific thing from their profile
+
+Use only what is on the profile. If something isn’t listed, write “not listed”. Don’t guess age, gender, religion or anything personal.</pre></section>
+  <h2>Responsible AI</h2>
+  <section class="p"><div class="ph"><h3>12. Check if AI is confidently wrong</h3><button type="button" data-i="12">Copy</button></div><p class="hint">Paste into a general chatbot, then into NotebookLM, and compare.</p><pre id="p12">Which section of India’s Industrial Relations Code, 2020 sets up the Grievance Redressal Committee, and how many days does it have to resolve a grievance? Quote the exact words of the section and give me the link to the official source.</pre></section>
+  <section class="p"><div class="ph"><h3>13. Draft your HR AI policy</h3><button type="button" data-i="13">Copy</button></div><p class="hint">Fill the brackets, then have Legal review it.</p><pre id="p13">You are an HR policy writer. Draft a one-page AI use policy for the HR team at [COMPANY], a [SIZE]-person company in India.
+
+Cover, in this order:
+1. Approved tools: [LIST THE TOOLS YOUR COMPANY HAS APPROVED]
+2. What data can and can’t go into AI (green, amber, red, with examples)
+3. Telling candidates and employees when AI is used
+4. Decisions AI must never make alone: hiring, firing, ratings, pay
+5. Who approves new tools: HR, IT and Legal
+6. Training, and a review every 12 months
+
+Constraints: plain English, under 500 words, follow the DPDP Act, 2023. Mark anything I need to decide with [DECIDE].
+Format: headings and bullets, then a 5-question FAQ for employees.</pre></section>
+
+  <footer>© Abhinaya Nair · AI for HR · <a href="https://www.linkedin.com/in/abhinayanair/" target="_blank" rel="noopener">linkedin.com/in/abhinayanair</a></footer>
+</div>
+<script>
+  document.querySelectorAll('button[data-i]').forEach(b => b.addEventListener('click', () => {
+    const t = document.getElementById('p' + b.dataset.i).textContent;
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject())
+      .then(() => { b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy', 1500); })
+      .catch(() => { b.textContent = 'Select and copy'; });
+  }));
+</script>
+</body>
+</html>
