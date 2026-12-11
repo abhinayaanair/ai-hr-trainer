@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI tools for HR · Abhinaya Nair</title>
+<meta name="description" content="AI tools for every HR task, from sourcing and resume screening to payroll, learning and people analytics.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+  :root { --ink: #16213A; --paper: #F6F3EC; --card: #FFFDF8; --line: #E2DCCF; --soft: #4A5468; --blue: #2F5D9E; --blue-l: #DCE6F4; --orange: #D9531E; --peach: #F3B08F; --green: #2E7D4F; --green-l: #DDEFE3; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.55 Inter, "Helvetica Neue", Arial, sans-serif; }
+  .hero { background: var(--ink); color: var(--paper); }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+  .hero .wrap { padding-top: 40px; padding-bottom: 44px; }
+  .back { color: #9DB8E3; text-decoration: none; font-weight: 600; font-size: 15px; }
+  .eyebrow { font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: #9DB8E3; font-size: 13px; margin-top: 24px; }
+  h1 { font: 700 54px/1.04 "Space Grotesk", Arial, sans-serif; margin: 10px 0 14px; letter-spacing: -0.02em; }
+  .hero p { color: #B9C3D6; font-size: 19px; max-width: 680px; margin: 0; }
+  .bar { position: sticky; top: 0; z-index: 5; background: var(--paper); border-bottom: 2px solid var(--line); }
+  .bar .wrap { display: flex; gap: 12px; align-items: center; padding-top: 12px; padding-bottom: 12px; flex-wrap: wrap; }
+  .bar input { flex: 1 1 260px; font: 16px Inter, Arial, sans-serif; padding: 10px 14px; border: 2px solid var(--line); border-radius: 10px; background: var(--card); color: var(--ink); }
+  .bar input:focus { outline: none; border-color: var(--blue); }
+  .bar label { font-size: 15px; color: var(--soft); display: flex; gap: 6px; align-items: center; cursor: pointer; }
+  .jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 0; }
+  .jump a { font: 600 14px Inter, Arial, sans-serif; color: var(--blue); background: var(--blue-l); border-radius: 999px; padding: 5px 12px; text-decoration: none; }
+  h2 { font: 700 26px "Space Grotesk", Arial, sans-serif; margin: 44px 0 4px; scroll-margin-top: 80px; }
+  .sub { color: var(--soft); margin: 0 0 14px; }
+  .list { background: var(--card); border: 2px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .row { display: grid; grid-template-columns: 210px 1fr auto; gap: 16px; align-items: center; padding: 12px 18px; border-top: 1px solid var(--line); }
+  .row:first-child { border-top: 0; }
+  .row a { font: 700 17px "Space Grotesk", Arial, sans-serif; color: var(--ink); text-decoration: none; }
+  .row a:hover { color: var(--blue); text-decoration: underline; }
+  .row .what { color: var(--soft); font-size: 15px; }
+  .tags { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+  .tag { font: 600 12px Inter, Arial, sans-serif; border-radius: 999px; padding: 3px 9px; white-space: nowrap; background: var(--blue-l); color: var(--blue); }
+  .tag.free { background: var(--green-l); color: var(--green); }
+  .tag.pick { background: #FBE3D6; color: #8F2F0A; }
+  .note { margin-top: 28px; background: #FBE3D6; border: 2px solid var(--orange); color: #8F2F0A; border-radius: 12px; padding: 12px 16px; font-size: 15px; }
+  .empty { display: none; color: var(--soft); margin-top: 40px; }
+  footer { margin: 64px 0 40px; padding-top: 20px; border-top: 2px solid var(--line); color: var(--soft); font-size: 15px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  footer a { color: var(--blue); }
+  @media (max-width: 720px) { h1 { font-size: 38px; } .row { grid-template-columns: 1fr; gap: 4px; } .tags { justify-content: flex-start; } }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <a class="back" href="./">← Back to session resources</a>
+    <div class="eyebrow">AI for HR · tool guide</div>
+    <h1>AI tools for every HR task</h1>
+    <p>From sourcing and resume screening to payroll, learning and people analytics. These aren't only chatbots: you'll also find HR platforms, specialist tools, automation tools and open-source options.</p>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="wrap">
+    <input id="q" type="search" placeholder="Search a tool or task, e.g. screening, interview notes, payroll" aria-label="Search tools">
+    <label><input id="freeOnly" type="checkbox"> Free or free tier only</label>
+  </div>
+</div>
+
+<main class="wrap">
+  <nav class="jump" id="jump" aria-label="Jump to a task"></nav>
+  <div id="sections"></div>
+  <p class="empty" id="empty">No tools match your search.</p>
+
+  <p class="note"><b>Before you use a tool on real employee or candidate data:</b> check where it stores data and whether it trains on your inputs. Get IT and Legal sign-off, and follow India's DPDP Act (and the EU AI Act if you hire in Europe, where AI used in hiring counts as "high-risk"). Mask personal data first, and keep a person in charge of every hiring or people decision. Tags and prices change often, so check each vendor's site.</p>
+
+  <footer>
+    <span>© Abhinaya Nair · AI for HR</span>
+    <span>Questions? <a href="https://www.linkedin.com/in/abhinayanair/" target="_blank" rel="noopener">Connect on LinkedIn</a></span>
+  </footer>
+</main>
+
+<script>
+// Each tool: [name, url, what it does, kind, price, start-here?]
+const TASKS = [
+  { id: "assistants", title: "Everyday AI assistants", sub: "Use them for any task below: drafting, summarising, analysing and brainstorming.", tools: [
+    ["ChatGPT", "https://chatgpt.com", "All-round writing, analysis, file uploads, custom GPTs", "LLM", "Free tier", 1],
+    ["Claude", "https://claude.ai", "Long documents, careful writing, Projects and Skills", "LLM", "Free tier", 1],
+    ["Gemini", "https://gemini.google.com", "Built into Gmail, Docs and Sheets (=GEMINI formula)", "LLM", "Free tier"],
+    ["Microsoft Copilot", "https://copilot.microsoft.com", "Built into Outlook, Word, Excel and Teams", "LLM", "Free tier"],
+    ["Perplexity", "https://www.perplexity.ai", "Research with cited sources (market pay, HR trends)", "LLM search", "Free tier"],
+  ]},
+  { id: "jd", title: "Job descriptions & job ads", sub: "Write inclusive, clear job posts faster.", tools: [
+    ["Textio", "https://textio.com", "Flags biased or off-putting wording in job posts and feedback", "Specialist", "Paid", 1],
+    ["Datapeople", "https://datapeople.io", "Job-post quality and hiring-process analytics", "Specialist", "Paid"],
+    ["ChatGPT / Claude / Gemini", "https://claude.ai", "Draft a JD from an intake call or notes", "LLM", "Free tier"],
+  ]},
+  { id: "sourcing", title: "Sourcing & talent search", sub: "Find candidates, including passive ones.", tools: [
+    ["LinkedIn Recruiter", "https://business.linkedin.com/talent-solutions", "AI-assisted search and InMail drafting on LinkedIn's network", "Platform", "Paid", 1],
+    ["Naukri Resdex", "https://resdex.naukri.com", "Search India's largest resume database", "Platform", "Paid"],
+    ["Juicebox (PeopleGPT)", "https://juicebox.ai", "Find people by describing them in plain English", "Specialist", "Free tier"],
+    ["SeekOut", "https://www.seekout.com", "Deep talent search, including diversity and tech profiles", "Specialist", "Paid"],
+    ["hireEZ", "https://hireez.com", "Outbound sourcing and automated outreach", "Specialist", "Paid"],
+    ["Gem", "https://www.gem.com", "Sourcing CRM, outreach sequences and pipeline analytics", "Specialist", "Paid"],
+  ]},
+  { id: "screening", title: "Resume screening & ATS", sub: "Shortlist candidates against the job, then track them.", tools: [
+    ["DIY ATS in Google Sheets", "./#ats", "This session's build: mask resumes, then score them with Gemini", "DIY", "Free", 1],
+    ["Zoho Recruit", "https://www.zoho.com/recruit/", "ATS with AI candidate matching and a free plan", "Platform", "Free tier"],
+    ["Manatal", "https://www.manatal.com", "Affordable ATS with AI recommendations and social enrichment", "Platform", "Paid"],
+    ["Workable", "https://www.workable.com", "ATS with AI screening, sourcing and JD writing", "Platform", "Paid"],
+    ["Greenhouse", "https://www.greenhouse.com", "Structured hiring ATS for mid-size and large teams", "Platform", "Paid"],
+    ["Lever", "https://www.lever.co", "ATS plus CRM for nurturing candidates", "Platform", "Paid"],
+    ["Eightfold AI", "https://eightfold.ai", "Skills-based matching across hiring and internal mobility", "Platform", "Paid"],
+  ]},
+  { id: "scheduling", title: "Scheduling & candidate chat", sub: "Take the back-and-forth out of booking interviews and answering FAQs.", tools: [
+    ["Calendly", "https://calendly.com", "Let candidates pick an interview slot themselves", "Automation", "Free tier", 1],
+    ["Paradox (Olivia)", "https://www.paradox.ai", "Chatbot that screens, answers FAQs and schedules (high-volume hiring)", "Specialist", "Paid"],
+    ["GoodTime", "https://goodtime.io", "Schedules panel interviews across many interviewers", "Specialist", "Paid"],
+  ]},
+  { id: "assessments", title: "Skills tests & assessments", sub: "Test skills, not CVs.", tools: [
+    ["TestGorilla", "https://www.testgorilla.com", "Library of skills, cognitive and personality tests", "Specialist", "Free tier", 1],
+    ["Mercer | Mettl", "https://mettl.com", "Assessments and proctored online exams, widely used in India", "Specialist", "Paid"],
+    ["HackerRank", "https://www.hackerrank.com", "Coding tests and live technical interviews", "Specialist", "Paid"],
+    ["Codility", "https://www.codility.com", "Coding assessments for engineering hiring", "Specialist", "Paid"],
+    ["HireVue", "https://www.hirevue.com", "Video interviews and assessments at scale", "Platform", "Paid"],
+    ["Harver", "https://harver.com", "Game-based and behavioural assessments (formerly pymetrics)", "Specialist", "Paid"],
+  ]},
+  { id: "interviews", title: "Interview notes & scorecards", sub: "Record the interview, get a summary, then fill in the scorecard. Tell candidates you're recording.", tools: [
+    ["Metaview", "https://www.metaview.ai", "Interview notes and scorecard drafts made for recruiters", "Specialist", "Free tier", 1],
+    ["BrightHire", "https://brighthire.ai", "Interview intelligence, highlights and interviewer coaching", "Specialist", "Paid"],
+    ["Otter.ai", "https://otter.ai", "Meeting transcription and summaries", "Specialist", "Free tier"],
+    ["Fireflies.ai", "https://fireflies.ai", "Notetaker for Zoom, Meet and Teams", "Specialist", "Free tier"],
+    ["Gemini in Meet / Copilot in Teams", "https://workspace.google.com/products/meet/", "'Take notes for me' built into your meeting tool", "LLM", "Paid"],
+  ]},
+  { id: "bgv", title: "Background verification", sub: "Check identity, employment and education.", tools: [
+    ["AuthBridge", "https://authbridge.com", "India's widely used background verification provider", "Specialist", "Paid", 1],
+    ["IDfy", "https://www.idfy.com", "ID, KYC and background checks for India", "Specialist", "Paid"],
+    ["HireRight", "https://www.hireright.com", "Global background screening", "Specialist", "Paid"],
+    ["Checkr", "https://checkr.com", "Background checks (mainly US)", "Specialist", "Paid"],
+  ]},
+  { id: "onboarding", title: "Onboarding", sub: "Paperwork, checklists and a good first week.", tools: [
+    ["Darwinbox", "https://darwinbox.com", "India-built HRMS: onboarding journeys, documents, AI assistant", "Platform", "Paid", 1],
+    ["Keka", "https://www.keka.com", "HR and payroll suite for Indian SMBs, with onboarding", "Platform", "Paid"],
+    ["Enboarder", "https://enboarder.com", "Pre-boarding and onboarding journeys to engage new hires", "Specialist", "Paid"],
+    ["Rippling", "https://www.rippling.com", "Onboarding plus devices, apps and payroll in one place", "Platform", "Paid"],
+    ["BambooHR", "https://www.bamboohr.com", "Simple HRIS with onboarding checklists", "Platform", "Paid"],
+  ]},
+  { id: "helpdesk", title: "Policy Q&A & HR helpdesk", sub: "Answer \"What's our leave policy?\" around the clock.", tools: [
+    ["NotebookLM", "https://notebooklm.google.com", "Ask your own policy PDFs questions and get cited answers", "LLM", "Free tier", 1],
+    ["Claude Projects / Custom GPTs", "https://claude.ai", "A policy bot built on your handbook, with no code", "LLM", "Free tier"],
+    ["Leena AI", "https://leena.ai", "HR helpdesk assistant on Teams and Slack", "Specialist", "Paid"],
+    ["Moveworks", "https://www.moveworks.com", "Enterprise assistant for HR and IT tickets", "Specialist", "Paid"],
+    ["ServiceNow HR Service Delivery", "https://www.servicenow.com/products/hr-service-delivery.html", "HR case management with AI", "Platform", "Paid"],
+  ]},
+  { id: "learning", title: "Learning & development", sub: "Find training needs, then build and deliver content.", tools: [
+    ["Gamma", "https://gamma.app", "Turn an outline into a training deck in minutes", "LLM", "Free tier", 1],
+    ["Synthesia", "https://www.synthesia.io", "AI-presenter training videos in 100+ languages", "Specialist", "Free tier"],
+    ["HeyGen", "https://www.heygen.com", "AI avatar videos and dubbing", "Specialist", "Free tier"],
+    ["LinkedIn Learning", "https://learning.linkedin.com", "Course library with AI coaching", "Platform", "Paid"],
+    ["Coursera", "https://www.coursera.org", "University and industry courses, plus Coursera for Business", "Platform", "Free tier"],
+    ["Docebo", "https://www.docebo.com", "LMS with AI content creation and recommendations", "Platform", "Paid"],
+    ["Degreed", "https://degreed.com", "Learning experience platform with skills tracking", "Platform", "Paid"],
+  ]},
+  { id: "performance", title: "Performance & feedback", sub: "Goals, reviews and 1:1s.", tools: [
+    ["Lattice", "https://lattice.com", "Reviews, OKRs, 1:1s, with AI-written review summaries", "Platform", "Paid", 1],
+    ["Leapsome", "https://www.leapsome.com", "Performance, goals, learning and surveys in one tool", "Platform", "Paid"],
+    ["15Five", "https://www.15five.com", "Weekly check-ins and manager coaching", "Platform", "Paid"],
+    ["Betterworks", "https://www.betterworks.com", "Enterprise goals and continuous performance", "Platform", "Paid"],
+  ]},
+  { id: "engagement", title: "Engagement surveys & sentiment", sub: "Listen to employees and find themes in comments.", tools: [
+    ["Culture Amp", "https://www.cultureamp.com", "Engagement and exit surveys with AI comment summaries", "Platform", "Paid", 1],
+    ["CultureMonkey", "https://www.culturemonkey.io", "Affordable pulse surveys, popular in India", "Specialist", "Paid"],
+    ["Qualtrics EmployeeXM", "https://www.qualtrics.com/employee-experience/", "Enterprise employee listening and text analytics", "Platform", "Paid"],
+    ["Workday Peakon", "https://www.workday.com/en-us/products/employee-voice/overview.html", "Continuous listening and attrition-risk signals", "Platform", "Paid"],
+    ["Microsoft Viva Glint", "https://www.microsoft.com/en-us/microsoft-viva/glint", "Engagement surveys inside Microsoft 365", "Platform", "Paid"],
+  ]},
+  { id: "analytics", title: "People analytics & reporting", sub: "Headcount, attrition, diversity and dashboards.", tools: [
+    ["Copilot in Excel / Gemini in Sheets", "https://support.microsoft.com/copilot-excel", "Ask your spreadsheet questions in plain English", "LLM", "Paid", 1],
+    ["ChatGPT data analysis", "https://chatgpt.com", "Upload a (masked) HR file and get charts and insights", "LLM", "Free tier"],
+    ["Julius AI", "https://julius.ai", "Chat with your data and get charts and analysis", "LLM", "Free tier"],
+    ["Power BI (with Copilot)", "https://www.microsoft.com/power-platform/products/power-bi", "HR dashboards; Copilot builds reports from prompts", "Platform", "Free tier"],
+    ["Visier", "https://www.visier.com", "Dedicated people-analytics platform with ready-made HR metrics", "Platform", "Paid"],
+    ["ChartHop", "https://www.charthop.com", "Live org charts, headcount planning and people data", "Platform", "Paid"],
+  ]},
+  { id: "payroll", title: "HRIS & payroll", sub: "The system of record. Most now include AI assistants.", tools: [
+    ["Darwinbox", "https://darwinbox.com", "Full HRMS for Indian and Asian enterprises", "Platform", "Paid", 1],
+    ["Keka", "https://www.keka.com", "HR and payroll for Indian SMBs", "Platform", "Paid"],
+    ["greytHR", "https://www.greythr.com", "Payroll and statutory compliance for India (PF, ESI, PT)", "Platform", "Free tier"],
+    ["Workday", "https://www.workday.com", "Enterprise HCM with skills cloud and AI agents", "Platform", "Paid"],
+    ["SAP SuccessFactors", "https://www.sap.com/products/hcm.html", "Enterprise HCM with Joule AI assistant", "Platform", "Paid"],
+    ["Deel", "https://www.deel.com", "Global payroll, EOR and contractors in 150+ countries", "Platform", "Paid"],
+  ]},
+  { id: "comp", title: "Compensation & benchmarking", sub: "Pay bands, market data and fair pay.", tools: [
+    ["Pave", "https://www.pave.com", "Real-time comp benchmarks and comp-cycle planning", "Specialist", "Free tier", 1],
+    ["Ravio", "https://ravio.com", "Compensation benchmarking and pay-band building", "Specialist", "Paid"],
+    ["Mercer / Aon surveys", "https://www.imercer.com", "Traditional salary surveys, strong India coverage", "Specialist", "Paid"],
+    ["Perplexity", "https://www.perplexity.ai", "Quick, cited first look at public pay data", "LLM search", "Free tier"],
+  ]},
+  { id: "mobility", title: "Skills & internal mobility", sub: "Map skills, then move people internally before hiring externally.", tools: [
+    ["Eightfold AI", "https://eightfold.ai", "Skills intelligence across hiring, mobility and planning", "Platform", "Paid", 1],
+    ["Gloat", "https://gloat.com", "Internal talent marketplace for gigs, mentors and roles", "Platform", "Paid"],
+    ["Fuel50", "https://www.fuel50.com", "Career pathing and internal mobility", "Platform", "Paid"],
+  ]},
+  { id: "privacy", title: "Privacy & data masking", sub: "Remove personal data before anything goes into an AI tool.", tools: [
+    ["Resume masking (Colab)", "https://colab.research.google.com/drive/1sQV1MZaLuhTuoYz8avGOBVvQwysqWE5n", "This session's notebook: mask a folder of resumes in bulk", "DIY", "Free", 1],
+    ["ResumeMasker.gs", "ResumeMasker.gs", "This session's Apps Script for masking in Google Sheets", "DIY", "Free"],
+    ["Microsoft Presidio", "https://microsoft.github.io/presidio/", "Open-source PII detection and anonymisation", "Open source", "Free"],
+  ]},
+  { id: "automation", title: "Automation (connect your tools)", sub: "\"When a form is submitted, add the candidate to the Sheet and email the manager.\"", tools: [
+    ["Zapier", "https://zapier.com", "No-code automations across 7,000+ apps, with AI steps", "Automation", "Free tier", 1],
+    ["Make", "https://www.make.com", "Visual automation builder, cheaper at volume", "Automation", "Free tier"],
+    ["Power Automate", "https://www.microsoft.com/power-platform/products/power-automate", "Automation for Microsoft 365 workplaces", "Automation", "Paid"],
+    ["n8n", "https://n8n.io", "Open-source automations and AI agents you can self-host", "Open source", "Free"],
+    ["Google Apps Script", "https://script.google.com", "Scripts for Sheets, Gmail and Drive (as in this session)", "Automation", "Free"],
+  ]},
+];
+
+const FREE = /^Free/;
+const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+function render() {
+  const q = document.getElementById("q").value.trim().toLowerCase();
+  const freeOnly = document.getElementById("freeOnly").checked;
+  let html = "", jump = "", shown = 0;
+  for (const t of TASKS) {
+    const taskHit = !q || (t.title + " " + t.sub).toLowerCase().includes(q);
+    const rows = t.tools.filter(([n, , w, k, p]) =>
+      (!freeOnly || FREE.test(p)) && (taskHit || (n + " " + w + " " + k).toLowerCase().includes(q)));
+    if (!rows.length) continue;
+    shown++;
+    jump += `<a href="#${t.id}">${esc(t.title)}</a>`;
+    html += `<h2 id="${t.id}">${esc(t.title)}</h2><p class="sub">${esc(t.sub)}</p><div class="list">` +
+      rows.map(([n, u, w, k, p, pick]) => {
+        const ext = /^https?:/.test(u) ? ' target="_blank" rel="noopener"' : "";
+        return `<div class="row"><a href="${esc(u)}"${ext}>${esc(n)}</a><span class="what">${esc(w)}</span><span class="tags">` +
+          (pick ? `<span class="tag pick">Start here</span>` : "") +
+          `<span class="tag">${esc(k)}</span><span class="tag${FREE.test(p) ? " free" : ""}">${esc(p)}</span></span></div>`;
+      }).join("") + `</div>`;
+  }
+  document.getElementById("sections").innerHTML = html;
+  document.getElementById("jump").innerHTML = jump;
+  document.getElementById("empty").style.display = shown ? "none" : "block";
+}
+document.getElementById("q").addEventListener("input", render);
+document.getElementById("freeOnly").addEventListener("change", render);
+render();
+</script>
+</body>
+</html>
